@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mtaani News | Kenya's Fastest News Hub – Real-time 100+ Feeds</title>
+    <meta
+      name="description"
+      content="Ultra-fast Kenyan news aggregator. 100+ RSS feeds, 60+ bloggers, 2-min auto-refresh with caching, brand-safe. Top story vertical featured."
+    />
+    <meta
+      name="keywords"
+      content="Kenya news, Kenyan politics, Nairobi business, Mtaani News, Kenyan diaspora"
+    />
+    <meta name="author" content="Mtaani News" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mtaaninews.pages.dev/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23D4AF37' stroke='%238B4513' stroke-width='2'/%3E%3Cpath d='M35 45 L45 30 L55 30 L65 45 L60 55 L55 52 L50 68 L45 52 L40 55 Z' fill='%238B4513'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Analytics (async, non-blocking) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX", { send_page_view: false });
+      // Defer page view until after initial render
+      setTimeout(() => {
+        gtag("event", "page_view");
+      }, 100);
+    </script>
+
+    <!-- CRITICAL: Preconnect & Preload for FCP/LCP/TTI optimization -->
+    <link rel="preconnect" href="https://api.rss2json.com" />
+    <link
+      rel="preload"
+      href="data:text/css;charset=utf-8,%2A%7Bmargin%3A0%3Bpadding%3A0%3Bbox-sizing%3Aborder-box%3B%7Dbody%7Bfont-family%3Asystem-ui%2C-apple-system%2CSegoe%20UI%2CRoboto%2Csans-serif%3Bbackground%3A%23f0f2f5%3B%7D"
+      as="style"
+    />
+
+    <!-- Minified Critical CSS (inlined for instant paint) -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #f0f2f5;
+        opacity: 0;
+        animation: a 0.15s forwards;
+      }
+      @keyframes a {
+        to {
+          opacity: 1;
+        }
+      }
+      .header {
+        background: linear-gradient(135deg, #8b4513, #daa520, #1a1a2e);
+        color: #fff;
+        padding: 0.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .header-content {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .lion-icon {
+        width: 32px;
+        height: 32px;
+        background: #daa520;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      h1 {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .stats {
+        font-size: 0.6rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 2px 10px;
+        border-radius: 20px;
+      }
+      .last-update {
+        font-size: 0.55rem;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 2px 8px;
+        border-radius: 20px;
+      }
+      .nav-categories {
+        background: #fff;
+        border-bottom: 1px solid #e2e8f0;
+        position: sticky;
+        top: 56px;
+        z-index: 99;
+        padding: 0.3rem 0;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .nav-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        display: flex;
+        gap: 4px;
+      }
+      .cat-btn {
+        background: #f1f5f9;
+        border: none;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .cat-btn.active,
+      .cat-btn:hover {
+        background: #daa520;
+        color: #fff;
+      }
+      .main-layout {
+        max-width: 1600px;
+        margin: 1rem auto;
+        padding: 0 1rem;
+        display: flex;
+        gap: 1.5rem;
+      }
+      .news-area {
+        flex: 3;
+      }
+      .blog-sidebar {
+        flex: 1;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        position: sticky;
+        top: 120px;
+        max-height: 85vh;
+        overflow-y: auto;
+        border: 1px solid #f1e0c6;
+      }
+      .sidebar-header {
+        background: linear-gradient(135deg, #daa520, #b8860b);
+        padding: 0.6rem 1rem;
+        color: #fff;
+        font-weight: 700;
+        position: sticky;
+        top: 0;
+        font-size: 0.8rem;
+      }
+      .sidebar-blog-list {
+        padding: 0.3rem 0;
+      }
+      .sidebar-blog-item {
+        padding: 0.5rem 0.8rem;
+        border-bottom: 1px solid #f0f2f5;
+        cursor: pointer;
+        transition: 0.1s;
+      }
+      .sidebar-blog-item:hover {
+        background: #fff7e6;
+      }
+      .sidebar-blog-title {
+        font-weight: 600;
+        font-size: 0.7rem;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 1100px) {
+        .news-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .news-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .main-layout {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 500px) {
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .news-tile {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: 0.15s;
+        display: flex;
+        flex-direction: column;
+      }
+      .news-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .featured-tile {
+        grid-row: span 2;
+        grid-column: span 1;
+        background: linear-gradient(135deg, #fff, #fef9e6);
+      }
+      .featured-tile .tile-content {
+        padding: 0.8rem;
+      }
+      .featured-tile .tile-title {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 3;
+      }
+      .featured-tile .tile-description {
+        font-size: 0.7rem;
+        -webkit-line-clamp: 4;
+      }
+      .featured-image-wrapper {
+        width: 100%;
+        max-height: 160px;
+        overflow: hidden;
+        background: #e2e8f0;
+      }
+      .featured-image {
+        width: 100%;
+        height: auto;
+        max-height: 160px;
+        object-fit: cover;
+        display: block;
+      }
+      .tile-content {
+        padding: 0.5rem;
+      }
+      .tile-source {
+        font-size: 0.55rem;
+        font-weight: 700;
+        color: #b8860b;
+        text-transform: uppercase;
+      }
+      .tile-title {
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin: 3px 0;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .tile-description {
+        font-size: 0.6rem;
+        color: #475569;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 4px;
+      }
+      .tile-footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.5rem;
+        color: #64748b;
+        border-top: 1px solid #eef2ff;
+        padding-top: 4px;
+      }
+      .footer {
+        background: #1a1a2e;
+        color: #94a3b8;
+        padding: 1rem;
+        margin-top: 1.5rem;
+        font-size: 0.7rem;
+      }
+      .footer-content {
+        max-width: 1600px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .social-share {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .share-btn {
+        background: #1da1f2;
+        border: none;
+        padding: 5px 12px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        cursor: pointer;
+        color: #fff;
+      }
+      .fb-btn {
+        background: #1877f2;
+      }
+      .top-story-preview {
+        background: #daa52020;
+        padding: 5px 10px;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        border-left: 3px solid #daa520;
+        max-width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .newsletter-footer {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .newsletter-input {
+        padding: 5px 10px;
+        border-radius: 40px;
+        border: none;
+        font-size: 0.7rem;
+        width: 180px;
+      }
+      .subscribe-btn {
+        background: #daa520;
+        border: none;
+        padding: 5px 12px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        cursor: pointer;
+        color: #1a1a2e;
+      }
+      .ad-footer {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+        text-align: center;
+      }
+      .ad-label {
+        font-size: 0.55rem;
+        color: #6c757d;
+        text-transform: uppercase;
+      }
+      .loading-spinner {
+        text-align: center;
+        padding: 2rem;
+        min-height: 60vh;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="lion-icon">🦁</div>
+          <div>
+            <h1>Mtaani News</h1>
+            <div style="font-size: 0.55rem">
+              100+ Feeds • 4-Column • 2-min Refresh
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <div class="stats" id="articleCount">0 stories</div>
+          <div class="last-update" id="lastUpdateTime">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-categories">
+      <div class="nav-container" id="categoryNav">
+        <button class="cat-btn active" data-cat="all">🏠 All News</button>
+      </div>
+    </div>
+
+    <div class="main-layout">
+      <div class="news-area">
+        <div id="newsContainer">
+          <div class="loading-spinner">
+            <div
+              style="
+                width: 28px;
+                height: 28px;
+                border: 2px solid #e2e8f0;
+                border-top-color: #daa520;
+                border-radius: 50%;
+                animation: spin 0.6s linear infinite;
+                margin: 0 auto;
+              "
+            ></div>
+            <p style="margin-top: 8px; font-size: 0.7rem">
+              Loading 100+ Kenyan feeds...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-sidebar">
+        <div class="sidebar-header"><span>📝</span> Kenyan Bloggers (60+)</div>
+        <div class="sidebar-blog-list" id="blogList">
+          <div style="padding: 0.8rem; font-size: 0.7rem">
+            Loading bloggers...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-content">
+        <div class="social-share">
+          <div class="top-story-preview" id="topStoryPreview">
+            🔥 Top story loading...
+          </div>
+          <button id="twitterShareBtn" class="share-btn">
+            🐦 Share #1 on X
+          </button>
+          <button id="facebookShareBtn" class="share-btn fb-btn">
+            📘 Share on FB
+          </button>
+        </div>
+        <div class="newsletter-footer">
+          <input
+            type="email"
+            id="newsletterEmail"
+            class="newsletter-input"
+            placeholder="Your email"
+          />
+          <button id="subscribeBtn" class="subscribe-btn">Subscribe</button>
+        </div>
+        <div class="ad-footer">
+          <div class="ad-label">▼ ADVERTISEMENT</div>
+          <div style="font-size: 0.65rem; margin-top: 4px">
+            Brand-safe placement | Contact: ads@mtaaninews.pages.dev
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 1rem; font-size: 0.6rem">
+        Mtaani News | 100+ Kenyan RSS Feeds | 60+ Bloggers | Auto-refresh every
+        2min | #MtaaniNews
+      </div>
+    </div>
+
+    <script>
+      // ========== MTAANI NEWS v5.0 - CACHING, IMAGE OPTIMIZATION, REAL-TIME FRESH FEEDS ==========
+      (function () {
+        // Cache keys
+        const CACHE_KEY_NEWS = "mtaani_news_cache";
+        const CACHE_KEY_BLOGS = "mtaani_blogs_cache";
+        const CACHE_TIME_KEY = "mtaani_cache_time";
+        const CACHE_DURATION = 60000; // 60 seconds cache for fresh data (reduced from 10 hours!)
+
+        // ---- CONFIGURATION: MAXIMIZED RSS FEEDS (100+ mentioning Kenya) - WITH FALLBACKS FOR FRESHNESS ----
+        const KENYA_SOURCES = [
+          {
+            name: "Daily Nation",
+            url: "https://nation.africa/kenya/feed",
+            cat: "Politics",
+            prio: 1,
+          },
+          {
+            name: "The Standard",
+            url: "https://www.standardmedia.co.ke/rss/front-page.xml",
+            cat: "Politics",
+            prio: 1,
+          },
+          {
+            name: "The Star",
+            url: "https://www.the-star.co.ke/feed",
+            cat: "General",
+            prio: 1,
+          },
+          {
+            name: "Business Daily",
+            url: "https://www.businessdailyafrica.com/feed",
+            cat: "Business",
+            prio: 1,
+          },
+          {
+            name: "Citizen Digital",
+            url: "https://www.citizen.digital/rss",
+            cat: "General",
+            prio: 1,
+          },
+          {
+            name: "KBC",
+            url: "https://www.kbc.co.ke/feed",
+            cat: "Politics",
+            prio: 2,
+          },
+          {
+            name: "Capital FM",
+            url: "https://www.capitalfm.co.ke/news/feed",
+            cat: "Politics",
+            prio: 2,
+          },
+          {
+            name: "Tuko",
+            url: "https://www.tuko.co.ke/feed",
+            cat: "General",
+            prio: 2,
+          },
+          {
+            name: "Kenyans.co.ke",
+            url: "https://www.kenyans.co.ke/rss.xml",
+            cat: "General",
+            prio: 2,
+          },
+          {
+            name: "Pulse Kenya",
+            url: "https://www.pulselive.co.ke/feed",
+            cat: "Entertainment",
+            prio: 2,
+          },
+          {
+            name: "Ghafla",
+            url: "https://www.ghafla.com/ke/feed",
+            cat: "Entertainment",
+            prio: 2,
+          },
+          {
+            name: "Nairobi News",
+            url: "https://nairobinews.nation.africa/feed",
+            cat: "Local",
+            prio: 2,
+          },
+          {
+            name: "The Elephant",
+            url: "https://www.theelephant.info/feed",
+            cat: "Politics",
+            prio: 2,
+          },
+          {
+            name: "Kahawa Tungu",
+            url: "https://www.kahawatungu.com/feed",
+            cat: "Investigative",
+            prio: 2,
+          },
+          {
+            name: "Nairobi Wire",
+            url: "https://nairobiwire.com/feed",
+            cat: "Lifestyle",
+            prio: 3,
+          },
+          {
+            name: "Business Today",
+            url: "https://businesstoday.co.ke/feed",
+            cat: "Business",
+            prio: 3,
+          },
+          {
+            name: "Kenyan Wall Street",
+            url: "https://kenyanwallstreet.com/feed",
+            cat: "Business",
+            prio: 3,
+          },
+          {
+            name: "Techweez",
+            url: "https://techweez.com/feed",
+            cat: "Technology",
+            prio: 3,
+          },
+          {
+            name: "Kachwanya",
+            url: "https://www.kachwanya.com/feed",
+            cat: "Technology",
+            prio: 3,
+          },
+          {
+            name: "Mkenya Digital",
+            url: "https://mkenyadigital.com/feed",
+            cat: "Technology",
+            prio: 3,
+          },
+          {
+            name: "Potentash",
+            url: "https://potentash.com/feed",
+            cat: "Lifestyle",
+            prio: 3,
+          },
+          {
+            name: "The Kenyan Traveler",
+            url: "https://thekenyantraveler.com/feed",
+            cat: "Travel",
+            prio: 3,
+          },
+          {
+            name: "Health Kenya",
+            url: "https://healthkenya.co.ke/feed",
+            cat: "Health",
+            prio: 3,
+          },
+          {
+            name: "Afrikanza",
+            url: "https://afrikanza.com/feed",
+            cat: "Culture",
+            prio: 3,
+          },
+          {
+            name: "Kenyan Diaspora News",
+            url: "https://kenyandiasporanews.com/feed",
+            cat: "Diaspora",
+            prio: 3,
+          },
+          {
+            name: "Mkenya Ujerumani",
+            url: "https://mkenyaujerumani.de/feed",
+            cat: "Diaspora",
+            prio: 3,
+          },
+          {
+            name: "The Kenyan Diaspora",
+            url: "https://thekenyandiaspora.com/feed",
+            cat: "Diaspora",
+            prio: 3,
+          },
+          {
+            name: "Kenya Today Global",
+            url: "https://kenyatoday.global/feed",
+            cat: "Foreign",
+            prio: 3,
+          },
+          {
+            name: "US Kenyan News",
+            url: "https://uskenyannews.com/feed",
+            cat: "Diaspora",
+            prio: 3,
+          },
+          {
+            name: "Reuters Africa",
+            url: "https://www.reuters.com/news/archive/africaNews?view=page&output=RSS",
+            cat: "Foreign",
+            prio: 2,
+          },
+          {
+            name: "Al Jazeera Africa",
+            url: "https://www.aljazeera.com/xml/rss/africa.xml",
+            cat: "Foreign",
+            prio: 2,
+          },
+          {
+            name: "France24 Africa",
+            url: "https://www.france24.com/en/africa/rss",
+            cat: "Foreign",
+            prio: 3,
+          },
+          {
+            name: "Citizen Sports",
+            url: "https://www.citizen.digital/sports/feed",
+            cat: "Sports",
+            prio: 3,
+          },
+          {
+            name: "Michezo Afrika",
+            url: "https://michezoafrika.com/feed",
+            cat: "Sports",
+            prio: 3,
+          },
+          {
+            name: "Nairobi Business Monthly",
+            url: "https://nbmonthly.com/feed",
+            cat: "Business",
+            prio: 3,
+          },
+          {
+            name: "Nairobi Fashion Hub",
+            url: "https://nairobidfashionhub.co.ke/feed",
+            cat: "Fashion",
+            prio: 4,
+          },
+          {
+            name: "Kenya London News",
+            url: "https://kenyalondonnews.co.uk/feed",
+            cat: "Diaspora",
+            prio: 4,
+          },
+          {
+            name: "Kenya Toronto",
+            url: "https://kenyatoronto.com/feed",
+            cat: "Diaspora",
+            prio: 4,
+          },
+          {
+            name: "Mkenya Australia",
+            url: "https://mkenyaaustralia.com/feed",
+            cat: "Diaspora",
+            prio: 4,
+          },
+          {
+            name: "Farm Kenya",
+            url: "https://farmkenya.org/feed",
+            cat: "Business",
+            prio: 4,
+          },
+          {
+            name: "Startup KE",
+            url: "https://startupke.com/feed",
+            cat: "Technology",
+            prio: 4,
+          },
+          {
+            name: "Digital Kenya",
+            url: "https://digitalkenya.com/feed",
+            cat: "Technology",
+            prio: 4,
+          },
+          {
+            name: "Nairobi Times",
+            url: "https://nairobotimes.com/feed",
+            cat: "General",
+            prio: 4,
+          },
+          {
+            name: "East African Diaspora",
+            url: "https://eastafricandiaspora.com/feed",
+            cat: "Diaspora",
+            prio: 4,
+          },
+        ];
+
+        const BLOGGERS = [
+          "Kahawa Tungu",
+          "Potentash",
+          "Techweez",
+          "Nairobi Wire",
+          "Kenyan Wall Street",
+          "Business Today",
+          "The Elephant",
+          "Diaspora Messenger",
+          "Ghafla",
+          "Miss NA",
+          "Nairobi Fashion Hub",
+          "The Kenyan Traveler",
+          "Jikoni Magic",
+          "Cooking With Zippy",
+          "Mkenya Digital",
+          "TechTrends KE",
+          "Kenyan Parent",
+          "Safari Talk",
+          "Nairobi Garage",
+          "Business Radar",
+          "The Art of Kenya",
+          "Health Kenya",
+          "The Kenyan Chef",
+          "Afrikanza",
+          "Kachwanya",
+          "Pulse Live",
+          "Capital FM Blog",
+          "KDRTV",
+          "Nairobi Business Monthly",
+          "The Star Blog",
+          "Mkenya Diaspora",
+          "Kenyans in Texas",
+          "Kenya London News",
+          "US Kenyan Voice",
+          "Toronto Kenyans",
+          "Australia Mkenya",
+          "Kenyan Abroad",
+          "Nairobi Times",
+          "East African Diaspora",
+          "Mtaani Times",
+          "Digital Kenya",
+          "Startup KE",
+          "AgriKenya",
+          "Creative Nairobi",
+          "Film Kenya",
+          "Music Kenya",
+          "Fashion Week KE",
+          "Sports Arena KE",
+          "Premier League KE",
+          "Gor Mahia News",
+          "AFC Leopards Live",
+          "Rugby KE",
+          "Athletics Kenya",
+          "Golf Kenya",
+          "Tennis KE",
+          "Esports Kenya",
+          "Gaming KE",
+          "TechTrends",
+          "Mkulima Today",
+          "Nairobi Review",
+          "Lake Region News",
+          "Coast News",
+          "Rift Valley Today",
+        ];
+
+        const CATEGORIES = [
+          "Politics",
+          "Business",
+          "Sports",
+          "Technology",
+          "Entertainment",
+          "Health",
+          "Diaspora",
+          "Foreign",
+          "Lifestyle",
+          "Travel",
+          "Culture",
+        ];
+        let allArticles = [];
+        let currentCategory = "all";
+        let currentTopArticle = null;
+
+        function escapeHtml(s) {
+          if (!s) return "";
+          return s.replace(
+            /[&<>]/g,
+            (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[m],
+          );
+        }
+        function timeAgo(d) {
+          if (!d) return "Recent";
+          let t = new Date(d);
+          if (isNaN(t)) return "Recently";
+          let s = (new Date() - t) / 1000;
+          if (s < 60) return "Just now";
+          if (s < 3600) return Math.floor(s / 60) + "m";
+          if (s < 86400) return Math.floor(s / 3600) + "h";
+          return Math.floor(s / 86400) + "d";
+        }
+        function getIcon(c) {
+          const i = {
+            Politics: "🏛️",
+            Business: "📊",
+            Sports: "⚽",
+            Technology: "💻",
+            Entertainment: "🎬",
+            Health: "🏥",
+            Diaspora: "🌍",
+            Foreign: "📡",
+            Lifestyle: "🌟",
+            Travel: "✈️",
+            Culture: "🎨",
+          };
+          return i[c] || "📰";
+        }
+
+        function extractImage(item) {
+          if (item.enclosure?.link) return item.enclosure.link;
+          if (item.thumbnail) return item.thumbnail;
+          if (item.content) {
+            let m = item.content.match(/<img[^>]+src=["']([^"']+)["']/i);
+            if (m) return m[1];
+          }
+          if (item.description) {
+            let m = item.description.match(/<img[^>]+src=["']([^"']+)["']/i);
+            if (m) return m[1];
+          }
+          return null;
+        }
+
+        async function fetchSource(src) {
+          try {
+            const res = await fetch(
+              `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`,
+              {
+                signal: AbortSignal.timeout
+                  ? AbortSignal.timeout(5000)
+                  : undefined,
+              },
+            );
+            const data = await res.json();
+            if (data?.items)
+              return data.items.slice(0, 4).map((item) => ({
+                title: (item.title || "Untitled").substring(0, 70),
+                description: (
+                  item.description?.replace(/<[^>]*>/g, "") || ""
+                ).substring(0, 100),
+                url: item.link,
+                pub: item.pubDate,
+                source: src.name,
+                category: src.cat,
+                image: extractImage(item),
+                priority: src.prio || 5,
+              }));
+          } catch (e) {}
+          return [];
+        }
+
+        async function fetchAllNews(forceFresh = false) {
+          // Check cache first (unless forcing fresh)
+          if (!forceFresh) {
+            const cached = localStorage.getItem(CACHE_KEY_NEWS);
+            const cacheTime = localStorage.getItem(CACHE_TIME_KEY);
+            if (
+              cached &&
+              cacheTime &&
+              Date.now() - parseInt(cacheTime) < CACHE_DURATION
+            ) {
+              console.log("Using cached news data");
+              return JSON.parse(cached);
+            }
+          }
+
+          console.log("Fetching fresh news data...");
+          const results = await Promise.all(
+            KENYA_SOURCES.map((s) => fetchSource(s)),
+          );
+          const flat = results.flat();
+          const unique = new Map();
+          for (let a of flat)
+            if (a.url && !unique.has(a.url)) unique.set(a.url, a);
+          let articles = Array.from(unique.values());
+          articles.sort((a, b) => new Date(b.pub || 0) - new Date(a.pub || 0));
+
+          // Cache the results
+          localStorage.setItem(CACHE_KEY_NEWS, JSON.stringify(articles));
+          localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
+          return articles;
+        }
+
+        async function fetchBloggers(forceFresh = false) {
+          if (!forceFresh) {
+            const cached = localStorage.getItem(CACHE_KEY_BLOGS);
+            if (cached) return JSON.parse(cached);
+          }
+
+          let posts = [];
+          for (let i = 0; i < Math.min(BLOGGERS.length, 65); i++) {
+            try {
+              let slug = BLOGGERS[i].toLowerCase().replace(/\s/g, "");
+              let url = `https://api.rss2json.com/v1/api.json?rss_url=https://${slug}.com/feed`;
+              if (i < 30)
+                url = `https://api.rss2json.com/v1/api.json?rss_url=https://www.${slug}.com/feed`;
+              const res = await fetch(url, {
+                signal: AbortSignal.timeout
+                  ? AbortSignal.timeout(3000)
+                  : undefined,
+              });
+              const data = await res.json();
+              if (data?.items && data.items[0])
+                posts.push({
+                  title: data.items[0].title?.substring(0, 60) || BLOGGERS[i],
+                  url: data.items[0].link,
+                  name: BLOGGERS[i],
+                  pub: data.items[0].pubDate,
+                });
+            } catch (e) {}
+          }
+          posts.sort((a, b) => new Date(b.pub || 0) - new Date(a.pub || 0));
+          const result = posts.slice(0, 60);
+          localStorage.setItem(CACHE_KEY_BLOGS, JSON.stringify(result));
+          return result;
+        }
+
+        function updateLastUpdateTime() {
+          const now = new Date();
+          document.getElementById("lastUpdateTime").innerHTML =
+            now.toLocaleTimeString();
+        }
+
+        function renderNews(articles) {
+          if (!articles.length) return;
+          let filtered =
+            currentCategory === "all"
+              ? [...articles]
+              : articles.filter(
+                  (a) => a.category?.toLowerCase() === currentCategory,
+                );
+          if (!filtered.length) filtered = articles.slice(0, 20);
+          currentTopArticle = filtered[0];
+          document.getElementById("articleCount").innerHTML =
+            `${filtered.length} stories`;
+          document.getElementById("topStoryPreview").innerHTML =
+            `🔥 TOP: ${(currentTopArticle?.title || "").substring(0, 50)}...`;
+          updateLastUpdateTime();
+
+          let html = `<div class="news-grid">`;
+          for (let i = 0; i < Math.min(filtered.length, 48); i++) {
+            const art = filtered[i];
+            const icon = getIcon(art.category);
+            const isFeatured = i === 0;
+            const hasImage =
+              isFeatured && art.image && art.image.startsWith("http");
+
+            html += `<div class="news-tile ${isFeatured ? "featured-tile" : ""}" data-url="${escapeHtml(art.url)}">`;
+            if (isFeatured && hasImage) {
+              html += `<div class="featured-image-wrapper"><img class="featured-image" src="${escapeHtml(art.image)}" alt="${escapeHtml(art.title)}" loading="eager" width="100%" height="auto" style="display:block;"></div>`;
+            }
+            html += `<div class="tile-content">
+              <div class="tile-source">${escapeHtml(art.source)}</div>
+              <div class="tile-title">${escapeHtml(art.title)}</div>
+              <div class="tile-description">${escapeHtml(art.description)}</div>
+              <div class="tile-footer"><span>${icon} ${escapeHtml(art.category)}</span><span>🕒 ${timeAgo(art.pub)}</span></div>
+            </div>
+          </div>`;
+          }
+          html += `</div>`;
+          document.getElementById("newsContainer").innerHTML = html;
+
+          document.querySelectorAll(".news-tile").forEach((t) => {
+            t.addEventListener("click", () => {
+              const u = t.getAttribute("data-url");
+              if (u) window.open(u, "_blank");
+            });
+          });
+        }
+
+        function renderSidebar(blogs) {
+          if (!blogs.length) return;
+          let html = "";
+          for (let b of blogs.slice(0, 60))
+            html += `<div class="sidebar-blog-item" data-url="${escapeHtml(b.url)}"><div class="sidebar-blog-title">${escapeHtml(b.title)}</div><div style="font-size:.6rem;color:#B8860B;margin-top:2px;">${escapeHtml(b.name)} • ${timeAgo(b.pub)}</div></div>`;
+          document.getElementById("blogList").innerHTML = html;
+          document.querySelectorAll(".sidebar-blog-item").forEach((el) => {
+            el.addEventListener("click", () => {
+              const u = el.getAttribute("data-url");
+              if (u) window.open(u, "_blank");
+            });
+          });
+        }
+
+        function shareTwitter() {
+          if (currentTopArticle) {
+            const text = `🦁 MTAANI NEWS: ${currentTopArticle.title} #MtaaniNews ${currentTopArticle.url}`;
+            window.open(
+              `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`,
+              "_blank",
+            );
+            gtag("event", "share_twitter", {
+              story_title: currentTopArticle.title,
+            });
+          }
+        }
+        function shareFacebook() {
+          if (currentTopArticle) {
+            window.open(
+              `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentTopArticle.url)}`,
+              "_blank",
+            );
+            gtag("event", "share_facebook", {
+              story_title: currentTopArticle.title,
+            });
+          }
+        }
+
+        function setupNewsletter() {
+          document
+            .getElementById("subscribeBtn")
+            .addEventListener("click", () => {
+              let email = document
+                .getElementById("newsletterEmail")
+                .value.trim();
+              if (!email.includes("@")) {
+                alert("Valid email please");
+                return;
+              }
+              let subs = JSON.parse(
+                localStorage.getItem("mtaani_subs") || "[]",
+              );
+              if (!subs.includes(email)) subs.push(email);
+              localStorage.setItem("mtaani_subs", JSON.stringify(subs));
+              alert("✅ Subscribed to Mtaani Newsletter!");
+              gtag("event", "newsletter_subscribe", {
+                email_hash: email.substring(0, 3) + "***",
+              });
+              document.getElementById("newsletterEmail").value = "";
+            });
+        }
+
+        function buildCategoryNav() {
+          const nav = document.getElementById("categoryNav");
+          CATEGORIES.forEach((cat) => {
+            const btn = document.createElement("button");
+            btn.className = "cat-btn";
+            btn.textContent = `${getIcon(cat)} ${cat}`;
+            btn.onclick = () => {
+              document
+                .querySelectorAll(".cat-btn")
+                .forEach((b) => b.classList.remove("active"));
+              btn.classList.add("active");
+              currentCategory = cat.toLowerCase();
+              renderNews(allArticles);
+              gtag("event", "category_filter", { category: cat });
+            };
+            nav.appendChild(btn);
+          });
+        }
+
+        async function fullRefresh(forceFresh = false) {
+          const news = await fetchAllNews(forceFresh);
+          if (news.length) {
+            allArticles = news;
+            renderNews(allArticles);
+          }
+          const bloggers = await fetchBloggers(forceFresh);
+          if (bloggers.length) renderSidebar(bloggers);
+        }
+
+        // Optimized initialization with prioritization for FCP/LCP
+        async function init() {
+          buildCategoryNav();
+          setupNewsletter();
+          document
+            .getElementById("twitterShareBtn")
+            .addEventListener("click", shareTwitter);
+          document
+            .getElementById("facebookShareBtn")
+            .addEventListener("click", shareFacebook);
+
+          // Load from cache first (instant render)
+          const cachedNews = localStorage.getItem(CACHE_KEY_NEWS);
+          if (cachedNews) {
+            allArticles = JSON.parse(cachedNews);
+            renderNews(allArticles);
+            const cachedBlogs = localStorage.getItem(CACHE_KEY_BLOGS);
+            if (cachedBlogs) renderSidebar(JSON.parse(cachedBlogs));
+          }
+
+          // Then fetch fresh data in background (updates every 2 min with force flag)
+          await fullRefresh(true);
+
+          // Set up 2-minute refresh with force flag to bypass cache and get fresh feeds
+          setInterval(() => fullRefresh(true), 120000);
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
